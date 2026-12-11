@@ -81,17 +81,30 @@ Delden (2023) discutiram a qualidade de estatísticas que combinam fontes admini
 detecção de anomalias em séries, campo revisado por Chandola, Banerjee e Kumar (2009). A
 concentração é medida pelo índice de Herfindahl-Hirschman (HIRSCHMAN, 1964).
 
-Na busca realizada para este estudo, não foram localizados trabalhos que meçam as revisões da
-base de acessos da Anatel ou seu efeito sobre indicadores de mercado.
+**A base no contexto brasileiro.** A trajetória da banda larga no Brasil e o papel da Anatel
+na sua expansão foram analisados por Ferreira, Shima e Grudzien Neto (2024). Pequenos
+provedores ganharam peso na infraestrutura de acesso do país (MOREIRA; DEL BIANCO; MARTINS,
+2024), e a banda larga tem sido estudada como fator de produtividade regional (JUNG;
+LÓPEZ-BAZO, 2020). Esses trabalhos tratam da expansão do serviço; na busca realizada para
+este estudo (OpenAlex), não foram localizados trabalhos que meçam as revisões da base de
+acessos da Anatel ou seu efeito sobre indicadores de mercado.
 
 ## 3. Dados e método
 
 ### 3.1 Fonte
 
-Base de acessos de banda larga fixa da Anatel, arquivo anual em CSV, filtrada para os 92
-municípios do Rio de Janeiro pelo código IBGE (ANATEL, 2026). As prestadoras são
-identificadas pela raiz do CNPJ, o que agrupa registros da mesma empresa com grafias
-diferentes do nome.
+Os dados de acessos de banda larga fixa (Serviço de Comunicação Multimídia) são enviados à
+Anatel pelas próprias prestadoras, e a agência publica mensalmente a quantidade de acessos
+(ANATEL, s.d.). A base é distribuída em arquivos anuais em CSV. Cada linha traz ano e mês da
+competência, unidade da federação, município e código IBGE, nome, CNPJ e grupo econômico da
+prestadora, tecnologia, faixa de velocidade contratada, tipo de pessoa e número de acessos
+(ANATEL, 2026). As páginas públicas consultadas descrevem a origem e a periodicidade dos
+dados, mas não informam que competências já publicadas podem ser revisadas: o usuário só
+percebe a revisão se guardar e comparar versões sucessivas.
+
+Este estudo usa o recorte dos 92 municípios do Rio de Janeiro, filtrados pelo código IBGE.
+As prestadoras são identificadas pela raiz do CNPJ, o que agrupa registros da mesma empresa
+com grafias diferentes do nome.
 
 ### 3.2 Pipeline e versionamento
 
@@ -215,6 +228,9 @@ são do autor. *[Ajustar à política do periódico ou evento escolhido.]*
 
 ## Referências
 
+ANATEL – Agência Nacional de Telecomunicações. *Painéis de dados: acessos*. Brasília: Anatel,
+s.d. Disponível em: https://informacoes.anatel.gov.br/paineis/acessos. Acesso em: 11 dez. 2026.
+
 ANATEL – Agência Nacional de Telecomunicações. *Acessos: banda larga fixa*. Dados abertos.
 Disponível em: https://www.anatel.gov.br/dadosabertos/paineis_de_dados/acessos/acessos_banda_larga_fixa.zip.
 Acesso em: 18 nov. 2026.
@@ -232,6 +248,11 @@ número do discussion paper na fonte original.]*
 FAUST, J.; ROGERS, J. H.; WRIGHT, J. H. News and noise in G-7 GDP announcements. *Journal of
 Money, Credit and Banking*, v. 37, n. 3, p. 403-419, 2005. DOI: 10.1353/mcb.2005.0029.
 
+FERREIRA, M. A. N.; SHIMA, W. T.; GRUDZIEN NETO, J. A trajetória das telecomunicações e da
+banda larga no Brasil: uma análise a partir da ANATEL. *Revista Eletrônica Internacional de
+Economia Política da Informação, da Comunicação e da Cultura (EPTIC)*, v. 25, n. 3,
+p. 86-119, 2024. DOI: 10.54786/revistaeptic.v25i3.20756.
+
 GOOTZEN, Y.; DAAS, P.; VAN DELDEN, A. Quality framework for combining survey, administrative
 and big data for official statistics. *Statistical Journal of the IAOS*, v. 39, n. 2,
 p. 439-446, 2023. DOI: 10.3233/SJI-220110.
@@ -242,8 +263,16 @@ p. 761-762, 1964.
 HÖHLE, M.; AN DER HEIDEN, M. Bayesian nowcasting during the STEC O104:H4 outbreak in Germany,
 2011. *Biometrics*, v. 70, n. 4, p. 993-1002, 2014. DOI: 10.1111/biom.12194.
 
+JUNG, J.; LÓPEZ-BAZO, E. On the regional impact of broadband on productivity: the case of
+Brazil. *Telecommunications Policy*, v. 44, n. 1, 101826, 2020.
+DOI: 10.1016/j.telpol.2019.05.002.
+
 MANKIW, N. G.; SHAPIRO, M. D. *News or noise? An analysis of GNP revisions*. Cambridge, MA:
 National Bureau of Economic Research, 1986. (NBER Working Paper, 1939). DOI: 10.3386/w1939.
+
+MOREIRA, S. V.; DEL BIANCO, N. R.; MARTINS, C. F. S. Small internet providers as agents:
+internalizing digital infrastructure in Brazil. In: [Organizadores e título do livro: conferir].
+[Local: conferir]: Emerald, 2024. p. 9-29. DOI: 10.1108/S2050-206020240000026005.
 
 VETRÒ, A.; CANOVA, L.; TORCHIANO, M.; MINOTAS, C. O.; IEMMA, R.; MORANDO, F. Open data quality
 measurement framework: definition and application to Open Government Data. *Government
