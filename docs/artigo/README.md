@@ -3,6 +3,7 @@
 Material do artigo em preparação sobre revisões e erros de declaração na base de acessos
 de banda larga fixa da Anatel, recorte do Estado do Rio de Janeiro.
 
+- `artigo.md`: rascunho do artigo (estudo de caso), com marcas `[REF: ...]` onde faltam referências.
 - `resultados.json` e `resultados.md`: todos os números do artigo, gerados por
   `scripts/artigo/analise.py`. O texto cita esses arquivos; nenhum número é digitado à mão.
 
