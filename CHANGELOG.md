@@ -10,6 +10,9 @@ arquivada no Zenodo sob o DOI de conceito
 
 ### Adicionado
 
+- `scripts/artigo/analise.py`: números do artigo sobre revisões e erros de declaração
+  (revisão entre publicações, prevalência de padrões de erro, efeito do tratamento), em
+  `docs/artigo/resultados.json` e `resultados.md`.
 - Arquivo das publicações da Anatel (`data/arquivo-anatel`, comando `arquivar`): um
   retrato por publicação, para medir revisões de competências já publicadas.
 

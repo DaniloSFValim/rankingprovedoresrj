@@ -1,0 +1,332 @@
+{
+  "retrato": {
+    "arquivo": "publicacao-2026-11-18.csv.gz",
+    "competenciaInicial": "2024-01",
+    "competenciaFinal": "2026-09",
+    "sha256": "e66cb08a8c443ce73f920eb6ecc86394e637b03a640e5cfb98b223b4e2660884"
+  },
+  "revisoes": {
+    "ingestoes": 7,
+    "reingestoesSemMudanca": 4,
+    "publicacoes": [
+      {
+        "antes": {
+          "commit": "c95aff23b",
+          "data": "2026-09-23"
+        },
+        "depois": {
+          "commit": "3b384a6bd",
+          "data": "2026-10-12"
+        },
+        "ultimoMes": "2026-07",
+        "acessosAntes": 4258767,
+        "acessosDepois": 4350038,
+        "revisaoAbsoluta": 91271,
+        "revisaoPercentual": 2.14,
+        "prestadorasAntes": 804,
+        "prestadorasDepois": 875,
+        "hhiAntes": 1397.9,
+        "hhiDepois": 1340.2,
+        "variacaoAparenteUltimoMes": -1.4,
+        "variacaoRevisadaUltimoMes": 0.47,
+        "mesAnterior": "2026-06",
+        "prestadorasTardias": 57,
+        "acessosTardios": 77983,
+        "parcelaDaRevisaoPorTardias": 85.4,
+        "medianaAcessosTardias": 410,
+        "outrasCompetenciasRevisadas": [
+          {
+            "competencia": "2026-04",
+            "antes": 4362616,
+            "depois": 4363936,
+            "percentual": 0.03
+          },
+          {
+            "competencia": "2026-05",
+            "antes": 4315430,
+            "depois": 4325070,
+            "percentual": 0.22
+          },
+          {
+            "competencia": "2026-06",
+            "antes": 4319037,
+            "depois": 4329898,
+            "percentual": 0.25
+          }
+        ]
+      },
+      {
+        "antes": {
+          "commit": "a335346d5",
+          "data": "2026-10-21"
+        },
+        "depois": {
+          "commit": "bdd81fc91",
+          "data": "2026-11-12"
+        },
+        "ultimoMes": "2026-08",
+        "acessosAntes": 4246494,
+        "acessosDepois": 4341698,
+        "revisaoAbsoluta": 95204,
+        "revisaoPercentual": 2.24,
+        "prestadorasAntes": 813,
+        "prestadorasDepois": 880,
+        "hhiAntes": 1409.3,
+        "hhiDepois": 1349.0,
+        "variacaoAparenteUltimoMes": -2.38,
+        "variacaoRevisadaUltimoMes": -0.37,
+        "mesAnterior": "2026-07",
+        "prestadorasTardias": 56,
+        "acessosTardios": 90279,
+        "parcelaDaRevisaoPorTardias": 94.8,
+        "medianaAcessosTardias": 244.5,
+        "outrasCompetenciasRevisadas": [
+          {
+            "competencia": "2026-05",
+            "antes": 4325070,
+            "depois": 4328274,
+            "percentual": 0.07
+          },
+          {
+            "competencia": "2026-06",
+            "antes": 4329898,
+            "depois": 4352543,
+            "percentual": 0.52
+          },
+          {
+            "competencia": "2026-07",
+            "antes": 4350038,
+            "depois": 4357755,
+            "percentual": 0.18
+          }
+        ]
+      }
+    ]
+  },
+  "prevalencia": {
+    "competencias": 33,
+    "periodo": [
+      "2024-01",
+      "2026-09"
+    ],
+    "prestadoras": 1379,
+    "retornosAposQueda": {
+      "eventos": 96,
+      "prestadoras": 64,
+      "mesesComEvento": 26,
+      "maxEventosNumMes": 11
+    },
+    "saidasAbruptasMunicipais": {
+      "total": 39,
+      "noUltimoMes": 2,
+      "medianaDemaisMeses": 1,
+      "porMes": {
+        "2024-02": 2,
+        "2024-03": 1,
+        "2024-04": 1,
+        "2024-05": 1,
+        "2024-06": 2,
+        "2024-07": 1,
+        "2024-09": 2,
+        "2024-10": 1,
+        "2024-12": 1,
+        "2025-01": 2,
+        "2025-03": 2,
+        "2025-06": 2,
+        "2025-07": 1,
+        "2025-09": 1,
+        "2025-10": 1,
+        "2025-11": 1,
+        "2025-12": 1,
+        "2026-01": 3,
+        "2026-02": 2,
+        "2026-03": 1,
+        "2026-04": 2,
+        "2026-05": 4,
+        "2026-06": 1,
+        "2026-08": 1,
+        "2026-09": 2
+      }
+    },
+    "saltosIsoladosEstado": [
+      {
+        "competencia": "2024-10",
+        "acessos": 4413205,
+        "desvioPercentual": 7.27
+      }
+    ]
+  },
+  "efeito": {
+    "comparacao": [
+      "2026-07",
+      "2026-08"
+    ],
+    "dezMaioresSemTratamento": [
+      {
+        "empresa": "cnpj:05818777",
+        "acessosAnterior": 2,
+        "acessosAtual": 9342,
+        "variacaoPercentual": 467000.0,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:17047165",
+        "acessosAnterior": 3,
+        "acessosAtual": 1702,
+        "variacaoPercentual": 56633.3,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:33549451",
+        "acessosAnterior": 41,
+        "acessosAtual": 230,
+        "variacaoPercentual": 461.0,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:42307863",
+        "acessosAnterior": 28,
+        "acessosAtual": 150,
+        "variacaoPercentual": 435.7,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:27846957",
+        "acessosAnterior": 319,
+        "acessosAtual": 1254,
+        "variacaoPercentual": 293.1,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:42747449",
+        "acessosAnterior": 190,
+        "acessosAtual": 731,
+        "variacaoPercentual": 284.7,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:64651384",
+        "acessosAnterior": 128,
+        "acessosAtual": 398,
+        "variacaoPercentual": 210.9,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:55581652",
+        "acessosAnterior": 2,
+        "acessosAtual": 6,
+        "variacaoPercentual": 200.0,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:21430779",
+        "acessosAnterior": 177,
+        "acessosAtual": 516,
+        "variacaoPercentual": 191.5,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:22220433",
+        "acessosAnterior": 301,
+        "acessosAtual": 812,
+        "variacaoPercentual": 169.8,
+        "abaixoDoPiso": true,
+        "retornoAposQueda": false
+      }
+    ],
+    "dezMaioresComTratamento": [
+      {
+        "empresa": "cnpj:24632856",
+        "acessosAnterior": 1700,
+        "acessosAtual": 2783,
+        "variacaoPercentual": 63.7,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:11177068",
+        "acessosAnterior": 1285,
+        "acessosAtual": 1817,
+        "variacaoPercentual": 41.4,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:46132657",
+        "acessosAnterior": 6324,
+        "acessosAtual": 7743,
+        "variacaoPercentual": 22.4,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:22915355",
+        "acessosAnterior": 6865,
+        "acessosAtual": 8309,
+        "variacaoPercentual": 21.0,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:09308953",
+        "acessosAnterior": 2960,
+        "acessosAtual": 3444,
+        "variacaoPercentual": 16.4,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:32249817",
+        "acessosAnterior": 4533,
+        "acessosAtual": 5249,
+        "variacaoPercentual": 15.8,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:63811417",
+        "acessosAnterior": 8825,
+        "acessosAtual": 10060,
+        "variacaoPercentual": 14.0,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:10618634",
+        "acessosAnterior": 1636,
+        "acessosAtual": 1832,
+        "variacaoPercentual": 12.0,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:34489834",
+        "acessosAnterior": 1395,
+        "acessosAtual": 1543,
+        "variacaoPercentual": 10.6,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      },
+      {
+        "empresa": "cnpj:33613604",
+        "acessosAnterior": 1017,
+        "acessosAtual": 1116,
+        "variacaoPercentual": 9.7,
+        "abaixoDoPiso": false,
+        "retornoAposQueda": false
+      }
+    ],
+    "semTratamentoAbaixoDoPiso": 10,
+    "semTratamentoRetornos": 0,
+    "emComum": 0
+  }
+}
