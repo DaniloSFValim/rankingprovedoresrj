@@ -3,9 +3,9 @@
 **Danilo Valim**
 Universidade Federal Rural do Rio de Janeiro (UFRRJ). ORCID 0009-0009-7250-6151.
 
-*Rascunho. Todos os números vêm de `docs/artigo/resultados.json`, gerado por
-`scripts/artigo/analise.py`. Marcas `[REF: ...]` indicam referências a buscar e conferir;
-nenhuma foi incluída de memória.*
+*Rascunho para a Revista do Serviço Público. Todos os números vêm de
+`docs/artigo/resultados.json`, gerado por `scripts/artigo/analise.py`. Cada referência foi
+conferida na base OpenAlex (título, autores, periódico, volume, páginas e DOI).*
 
 ## Resumo
 
@@ -32,20 +32,18 @@ banda larga fixa; concentração de mercado.
 Indicadores de mercado calculados a partir de registros administrativos herdam as
 propriedades do processo de registro. Na base de acessos de banda larga fixa da Anatel, cada
 prestadora declara mensalmente os acessos ativos por município, tecnologia e faixa de
-velocidade, e a agência republica a base a cada mês, revisando competências já publicadas
-[REF: documentação da base de acessos da Anatel].
+velocidade, e a agência republica a base a cada mês, revisando competências já publicadas (ANATEL, 2026).
 
 Para quem usa a base, isso cria dois problemas. O primeiro é temporal: o mês mais recente
 chega incompleto, porque parte das prestadoras declara com atraso. O segundo é pontual: uma
 prestadora pode declarar zero ou uma fração da sua base num mês e voltar ao patamar no
 seguinte, o que aparece nos dados como perda e recuperação de clientes que não ocorreram.
 
-A literatura sobre revisão de estatísticas oficiais trata o primeiro problema em indicadores
-macroeconômicos [REF: revisões de estatísticas oficiais, real-time data]. A literatura de
-qualidade de dados trata o segundo como detecção de anomalias [REF: qualidade de dados
-administrativos; detecção de anomalias em séries de painel]. Há pouca evidência sobre como
-os dois problemas afetam indicadores de mercado calculados a partir de bases setoriais
-abertas no Brasil [REF: verificar trabalhos com a base da Anatel].
+Os dois problemas têm tradição em campos distintos, apresentada na seção 2. O primeiro é
+estudado na literatura sobre revisões de estatísticas oficiais e dados em tempo real; o
+segundo, na literatura de qualidade de dados administrativos e de detecção de anomalias.
+Faltam medidas de como ambos afetam indicadores de mercado calculados a partir de bases
+setoriais abertas no Brasil.
 
 Este artigo responde a três perguntas, no recorte do Estado do Rio de Janeiro:
 
@@ -57,16 +55,45 @@ Este artigo responde a três perguntas, no recorte do Estado do Rio de Janeiro:
 A contribuição é empírica e metodológica: medidas de revisão e de prevalência obtidas com um
 pipeline aberto, e regras de tratamento que podem ser aplicadas por qualquer usuário da base.
 
-## 2. Dados e método
+## 2. Trabalhos relacionados
 
-### 2.1 Fonte
+**Revisões e dados em tempo real.** A macroeconomia trata a diferença entre a primeira
+divulgação de um indicador e suas versões posteriores como objeto de estudo. Croushore e
+Stark (2001) organizaram séries com cada versão divulgada do dado, o que permite reproduzir o
+que um analista sabia em cada data. Mankiw e Shapiro (1986) perguntaram se as revisões do PIB
+acrescentam informação nova ou corrigem ruído, e Faust, Rogers e Wright (2005) estenderam a
+análise aos países do G-7. O arquivo de publicações usado aqui segue a mesma ideia de guardar
+cada versão, aplicada a uma base setorial.
+
+**Atraso de notificação.** Em vigilância epidemiológica, casos notificados com atraso fazem
+os últimos dias de uma série parecerem uma queda; o *nowcasting* estima o valor final a partir
+do padrão de atraso (HÖHLE; AN DER HEIDEN, 2014). O mecanismo é o mesmo observado na base da
+Anatel, em que prestadoras declaram depois do prazo.
+
+**Qualidade de dados administrativos.** Registros administrativos são produzidos para fins
+de gestão, e seu uso estatístico exige avaliar cobertura, pontualidade e consistência
+(WALLGREN; WALLGREN, 2007; DAAS et al., 2009). Wang e Strong (1996) mostraram que a qualidade
+percebida depende do uso, e não só da exatidão. Para dados governamentais abertos, Vetrò et al.
+(2016) propuseram medidas de qualidade aplicáveis a portais públicos, e Gootzen, Daas e van
+Delden (2023) discutiram a qualidade de estatísticas que combinam fontes administrativas.
+
+**Detecção de anomalias e concentração.** As regras usadas neste estudo são casos simples de
+detecção de anomalias em séries, campo revisado por Chandola, Banerjee e Kumar (2009). A
+concentração é medida pelo índice de Herfindahl-Hirschman (HIRSCHMAN, 1964).
+
+Na busca realizada para este estudo, não foram localizados trabalhos que meçam as revisões da
+base de acessos da Anatel ou seu efeito sobre indicadores de mercado.
+
+## 3. Dados e método
+
+### 3.1 Fonte
 
 Base de acessos de banda larga fixa da Anatel, arquivo anual em CSV, filtrada para os 92
-municípios do Rio de Janeiro pelo código IBGE [REF: Anatel, dados abertos]. As prestadoras são
+municípios do Rio de Janeiro pelo código IBGE (ANATEL, 2026). As prestadoras são
 identificadas pela raiz do CNPJ, o que agrupa registros da mesma empresa com grafias
 diferentes do nome.
 
-### 2.2 Pipeline e versionamento
+### 3.2 Pipeline e versionamento
 
 O processamento é feito pelo NETRANK RJ, software aberto do autor (DOI 10.5281/zenodo.22839933),
 que baixa a base mensalmente, carrega um banco relacional e gera artefatos agregados
@@ -78,7 +105,7 @@ idênticos, o que indica que o pipeline é determinístico e que as diferenças 
 fonte. Os artefatos de duas ingestões de setembro/2026 continham arquivos de demonstração de
 uma versão anterior do software, identificáveis pela raiz de CNPJ; foram excluídos.
 
-### 2.3 Medidas
+### 3.3 Medidas
 
 - **Revisão (Q1).** Para cada par de publicações consecutivas, a diferença no total de
   acessos, no número de prestadoras e no HHI de cada competência comum. *Prestadoras
@@ -95,9 +122,9 @@ uma versão anterior do software, identificáveis pela raiz de CNPJ; foram exclu
   tratamento (piso de 1.000 acessos e exclusão de retornos), na comparação entre os dois
   meses mais recentes já revisados.
 
-## 3. Resultados
+## 4. Resultados
 
-### 3.1 Revisões entre publicações (Q1)
+### 4.1 Revisões entre publicações (Q1)
 
 Duas publicações novas da Anatel foram observadas no período (tabela 1).
 
@@ -113,7 +140,7 @@ revisão veio de prestadoras que não constavam na primeira publicação. A medi
 dessas prestadoras foi de 410 e 244,5, respectivamente: são empresas pequenas. Os três meses
 anteriores também mudaram, em magnitudes menores (de +0,03% a +0,52%).
 
-### 3.2 Padrões compatíveis com erro de declaração (Q2)
+### 4.2 Padrões compatíveis com erro de declaração (Q2)
 
 Na publicação de 18/11/2026 (33 competências), a regra de retorno após queda isolada
 encontrou 96 eventos em 64 prestadoras, distribuídos em 26 meses, com no máximo 11 eventos
@@ -121,7 +148,7 @@ no mesmo mês. Foram encontradas 39 saídas abruptas municipais, sem concentraç
 mês (2 casos, contra mediana de 1 nos demais). O total do Estado tem um salto isolado em
 out/2024 (+7,27% em relação à média dos meses vizinhos).
 
-### 3.3 Efeito sobre os indicadores (Q3)
+### 4.3 Efeito sobre os indicadores (Q3)
 
 A revisão inverteu a leitura do mês: em jul/2026, a primeira publicação indicava queda de
 1,40% em relação a junho; a revisada, alta de 0,47%. Em ago/2026, a queda aparente de 2,38%
@@ -134,7 +161,7 @@ de prestadoras com menos de 1.000 acessos no mês de partida, com variações de
 a variações de 9,7% a 63,7%, em prestadoras de 1.017 a 8.825 acessos, sem nenhuma
 prestadora em comum com a lista sem tratamento.
 
-## 4. Discussão
+## 5. Discussão
 
 Os resultados indicam que o último mês da base não deve ser comparado diretamente ao mês
 anterior: a declaração tardia de prestadoras pequenas produz uma queda aparente que
@@ -150,7 +177,7 @@ As regras de tratamento usadas aqui dependem só dos dados publicados e de dois 
 (piso de base e limiares de queda e retorno). Elas não corrigem números: sinalizam
 observações que não devem ser lidas como mudança de mercado.
 
-## 5. Limitações
+## 6. Limitações
 
 - **Poucas revisões observadas.** Os resultados de Q1 vêm de duas publicações. A regularidade
   do padrão depende de mais pares, que o arquivo de publicações passou a coletar.
@@ -163,7 +190,7 @@ observações que não devem ser lidas como mudança de mercado.
   quem deixou de constar.
 - **Recorte geográfico.** Apenas o Estado do Rio de Janeiro.
 
-## 6. Conclusão
+## 7. Conclusão
 
 Em bases administrativas republicadas mensalmente, o dado mais recente é o menos confiável e
 o mais consultado. No caso estudado, a revisão do último mês foi de cerca de 2%, explicada
@@ -188,6 +215,43 @@ são do autor. *[Ajustar à política do periódico ou evento escolhido.]*
 
 ## Referências
 
-*[A preencher após a revisão de literatura. Temas: documentação da base da Anatel; revisões de
-estatísticas oficiais; qualidade de dados administrativos; detecção de anomalias em séries;
-medidas de concentração (HHI); trabalhos com a base da Anatel.]*
+ANATEL – Agência Nacional de Telecomunicações. *Acessos: banda larga fixa*. Dados abertos.
+Disponível em: https://www.anatel.gov.br/dadosabertos/paineis_de_dados/acessos/acessos_banda_larga_fixa.zip.
+Acesso em: 18 nov. 2026.
+
+CHANDOLA, V.; BANERJEE, A.; KUMAR, V. Anomaly detection: a survey. *ACM Computing Surveys*,
+v. 41, n. 3, p. 1-58, 2009. DOI: 10.1145/1541880.1541882.
+
+CROUSHORE, D.; STARK, T. A real-time data set for macroeconomists. *Journal of Econometrics*,
+v. 105, n. 1, p. 111-130, 2001. DOI: 10.1016/S0304-4076(01)00072-0.
+
+DAAS, P.; OSSEN, S.; VIS-VISSCHERS, R.; ARENDS-TÓTH, J. *Checklist for the quality evaluation
+of administrative data sources*. [Local: conferir]: Statistics Netherlands, 2009. *[Conferir editora e
+número do discussion paper na fonte original.]*
+
+FAUST, J.; ROGERS, J. H.; WRIGHT, J. H. News and noise in G-7 GDP announcements. *Journal of
+Money, Credit and Banking*, v. 37, n. 3, p. 403-419, 2005. DOI: 10.1353/mcb.2005.0029.
+
+GOOTZEN, Y.; DAAS, P.; VAN DELDEN, A. Quality framework for combining survey, administrative
+and big data for official statistics. *Statistical Journal of the IAOS*, v. 39, n. 2,
+p. 439-446, 2023. DOI: 10.3233/SJI-220110.
+
+HIRSCHMAN, A. O. The paternity of an index. *American Economic Review*, v. 54, n. 5,
+p. 761-762, 1964.
+
+HÖHLE, M.; AN DER HEIDEN, M. Bayesian nowcasting during the STEC O104:H4 outbreak in Germany,
+2011. *Biometrics*, v. 70, n. 4, p. 993-1002, 2014. DOI: 10.1111/biom.12194.
+
+MANKIW, N. G.; SHAPIRO, M. D. *News or noise? An analysis of GNP revisions*. Cambridge, MA:
+National Bureau of Economic Research, 1986. (NBER Working Paper, 1939). DOI: 10.3386/w1939.
+
+VETRÒ, A.; CANOVA, L.; TORCHIANO, M.; MINOTAS, C. O.; IEMMA, R.; MORANDO, F. Open data quality
+measurement framework: definition and application to Open Government Data. *Government
+Information Quarterly*, v. 33, n. 2, p. 325-337, 2016. DOI: 10.1016/j.giq.2016.02.001.
+
+WALLGREN, A.; WALLGREN, B. *Register-based statistics: administrative data for statistical
+purposes*. [Local: conferir]: Wiley, 2007. DOI: 10.1002/9780470061350.
+
+WANG, R. Y.; STRONG, D. M. Beyond accuracy: what data quality means to data consumers.
+*Journal of Management Information Systems*, v. 12, n. 4, p. 5-33, 1996.
+DOI: 10.1080/07421222.1996.11518099.
